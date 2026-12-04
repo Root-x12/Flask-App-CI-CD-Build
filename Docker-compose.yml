@@ -4,6 +4,7 @@ services:
   flask:
     build:
       context: .
+      dockerfile: dockerfile
       target: production
     image: flask-app:multistage
     container_name: flask-hardened

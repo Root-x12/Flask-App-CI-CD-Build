@@ -31,14 +31,14 @@ def get_secret_from_vault(secret_path, field):
             path=secret_path,
             mount_point='secret'
         )
-        return secret['data']['data'].get(field)
-    except Exception as e:
-        logger.warning(f"Vault unavailable, falling back to env: {e}")
+        return secret['data']['data'].get(field) or os.environ.get(field.upper())
+    except Exception as error:
+        logger.warning("Vault secret lookup failed (%s), using environment fallback", type(error).__name__)
         return os.environ.get(field.upper())
 
 
 app = Flask(__name__)
-app.secret_key = get_secret_from_vault('flask-app', 'secret_key') or 'dev-fallback-key'
+app.secret_key = get_secret_from_vault('flask-app', 'secret_key')
 
 
 @app.route('/')

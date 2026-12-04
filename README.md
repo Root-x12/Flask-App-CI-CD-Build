@@ -1,4 +1,4 @@
-# Flask DevSecOps Lab
+# Flask DevSecOps
 
 [![CI Pipeline](https://github.com/root-devsecops/my-project/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/root-devsecops/my-project/actions/workflows/ci.yml)
 
